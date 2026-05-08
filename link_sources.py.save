@@ -1,0 +1,84 @@
+from supabase import create_client
+
+# METTI LE TUE CREDENZIALI QUI
+url = "TUO_SUPABASE_URL"
+key = "TUA_SUPABASE_KEY"
+
+supabase = create_client(url, key)
+
+# Mappa reference_code -> source_id
+mapping = {
+    'Reg. UE 2024/1689 (AI Act)': 1,
+    'Framework Convention CoE 2024': 2,
+    'ISO/IEC 23894:2023': 3,
+    'UNI CEI EN ISO/IEC 22989:2023': 4,
+    'UNI 11621-8:2026': 5
+}
+
+terms = supabase.table('terms').select('*').execute()
+
+for term in terms.data:
+    ref = term.get('source_reference')
+    if ref:
+        # Cerca la fonte giusta
+        source_id = None
+        if 'AI Act' in ref or '2024/1689' in ref:
+            source_id = 1
+        elif 'Framework' in ref or 'CoE' in ref:
+            source_id = 2
+        elif '23894' in ref:
+            source_id = 3
+        elif '22989' in ref:
+            source_id = 4
+        elif '11621' in ref:
+            source_id = 5
+        
+        if source_id:
+            try:
+                supabase.table('term_sources').insert({
+                    'term_id': term['id'],
+                    'source_id': source_id
+                }).execute()
+                print(f"✓ {term['term_it']}")
+            except:
+                pass
+
+print("✅ Fatto!")from supabase import create_client
+import os
+
+# Leggi credenziali da .env.local
+with open('.env.local', 'r') as f:
+    for line in f:
+        if 'SUPABASE_URL' in line:
+            url = line.split('=')[1].strip()
+        if 'SUPABASE_ANON_KEY' in line:
+            key = line.split('=')[1].strip()
+
+supabase = create_client(url, key)
+
+# 1. Carica tutte le fonti
+sources = supabase.table('sources').select('*').execute()
+sources_map = {s['reference_code']: s['id'] for s in sources.data}
+
+print(f"✓ Caricate {len(sources_map)} fonti")
+
+# 2. Carica tutti i termini
+terms = supabase.table('terms').select('*').execute()
+print(f"✓ Caricati {len(terms.data)} termini")
+
+# 3. Collega termini a fonti
+linked = 0
+for term in terms.data:
+    ref = term.get('source_reference')
+    if ref and ref in sources_map:
+        source_id = sources_map[ref]
+        supabase.table('term_sources').insert({
+            'term_id': term['id'],
+            'source_id': source_id,
+            'article_reference': term.get('source_article')
+        }).execute()
+        linked += 1
+        if linked % 10 == 0:
+            print(f"  {linked} collegamenti creati...")
+
+print(f"\n✅ Fatto! {linked} termini collegati alle fonti")

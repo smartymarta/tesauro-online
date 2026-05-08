@@ -19,7 +19,7 @@ export default function About() {
         <div className="detail-section">
           <h2>Metodologia</h2>
           <p>
-            Con l'auspicio di trasformarlo in una versione vollaborativa, questo dizionario tesauro è stato costruito mediante estrazione terminologica sistematica dalle principali fonti normative
+            Con l'auspicio di trasformarlo in una versione collaborativa, questo dizionario tesauro è stato costruito mediante estrazione terminologica sistematica dalle principali fonti normative
             e tecniche in materia di governance dell'IA:
           </p>
           <ul style={{ marginTop: '1rem', marginLeft: '1.5rem', lineHeight: '1.8' }}>
@@ -79,8 +79,8 @@ export default function About() {
             fontSize: '0.875rem',
             marginTop: '0.5rem'
           }}>
-            [Autore]. (2026) Marta A. Tamborini, Tesauro sulla Governance dell'IA. . 
-            https://[url-pubblicazione]
+            Marta A. Tamborini (2026), Tesauro sulla Governance dell'IA. . 
+            https://tesauro-online.vercel.app
           </p>
         </div>
 
@@ -88,7 +88,7 @@ export default function About() {
           <h2>Contatti e Contributi</h2>
           <p>
             Per segnalazioni, suggerimenti o contributi al tesauro, contattare:<br />
-            📧 [email@università.it]
+            📧 marta.tamborini@unimi.it
           </p>
           <p style={{ marginTop: '1rem', fontSize: '0.875rem', color: 'var(--text-light)' }}>
             <em>Versione beta - Il tesauro è in continua espansione e raffinamento</em>
